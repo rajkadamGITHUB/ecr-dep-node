@@ -5,13 +5,13 @@ const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
 });
 
-// Auto-initialize table so the app works out-of-the-box
 const initDb = async () => {
   const queryText = `
     CREATE TABLE IF NOT EXISTS qa_pairs (
       id SERIAL PRIMARY KEY,
       question TEXT NOT NULL,
       answer TEXT NOT NULL,
+      upvotes INT DEFAULT 0,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
   `;
