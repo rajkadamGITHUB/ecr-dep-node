@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAJ-Web-Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Internal Q&A Portal</h1>
+    <p>A production-ready 2-tier cloud application architecture.</p>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: Input Form -->
+    <section class="form-panel">
+      <h2>Contribute Knowledge</h2>
+      <form id="qaForm">
+        <div class="form-group">
+          <label for="question">Question</label>
+          <textarea id="question" placeholder="What is the problem or query?" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="answer">Resolution / Answer</label>
+          <textarea id="answer" placeholder="Provide the clear explanation or fix..." required></textarea>
+        </div>
+        <button type="submit">Submit Entry</button>
+      </form>
+    </section>
+
+    <!-- Right Column: Live Feed Side-by-Side -->
+    <section class="display-panel">
+      <h2>Live Q&A Feed</h2>
+      <div id="qaContainer" class="qa-list">
+        <!-- Dynamic content injected here -->
+        <p class="loading">Fetching records...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+  </main>
+</body>
+</html>

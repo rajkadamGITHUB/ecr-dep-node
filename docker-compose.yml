@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  web-app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgres://root:clouddeploy2026@postgres-db:5432/qadb
+      - PORT=3000
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+
+  postgres-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=clouddeploy2026
+      - POSTGRES_DB=qadb
+    volumes:
+      - pgdata_store:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d qadb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata_store:
